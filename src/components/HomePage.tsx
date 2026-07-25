@@ -6,8 +6,7 @@ import {
   Sparkles,
   Bookmark,
   BookmarkCheck,
-  Sun,
-  Moon,
+
   Menu,
   X,
   ChevronRight,
@@ -61,13 +60,7 @@ interface RecentJob {
 }
 
 export default function HomePage() {
-  // --- STATE MANAGEMENT ---
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    // Standard system preference or saved local storage theme
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+
 
   const [searchQuery, setSearchQuery] = useState('');
   const [locationQuery, setLocationQuery] = useState('');
@@ -218,7 +211,7 @@ export default function HomePage() {
     setTimeout(() => {
       setIsGeneratingCoverLetter(false);
       setCoverLetterResult(
-        `Subject: Application for ${targetJob.title} position at ${targetJob.company}\n\nDear Hiring Team at ${targetJob.company},\n\nI am writing to express my enthusiastic interest in the open ${targetJob.title} role. As a junior developer with strong foundations in ${targetJob.tags.slice(0, 3).join(', ')}, I am eager to contribute to your engineering team.\n\nFreshHire's AI analysis matched my profile compatibility score for this exact role. I am particularly impressed by ${targetJob.company}'s work and look forward to the opportunity of discussing my qualifications further.\n\nThank you for your time and consideration.\n\nSincerely,\nJane Doe`
+        `Subject: Application for ${targetJob.title} position at ${targetJob.company}\n\nDear Hiring Team at ${targetJob.company},\n\nI am writing to express my enthusiastic interest in the open ${targetJob.title} role. As a junior developer with strong foundations in ${targetJob.tags.slice(0, 3).join(', ')}, I am eager to contribute to your engineering team.\n\nJobify's AI analysis matched my profile compatibility score for this exact role. I am particularly impressed by ${targetJob.company}'s work and look forward to the opportunity of discussing my qualifications further.\n\nThank you for your time and consideration.\n\nSincerely,\nJane Doe`
       );
       setInterviewQuestionsResult([
         `1. Performance Tuning: How would you optimize page loads in a React 19 app utilizing ${targetJob.tags[0] || 'modern frameworks'}?`,
@@ -236,17 +229,12 @@ export default function HomePage() {
     }
   };
 
-  // Sync theme with document class
+  // Sync theme with document class (Light Mode only)
   useEffect(() => {
     const root = window.document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [darkMode]);
+    root.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+  }, []);
 
   // --- MOCK DATA ---
   const rawJobs: Job[] = [
@@ -501,10 +489,10 @@ export default function HomePage() {
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-600 text-white font-bold text-lg shadow-md shadow-teal-500/20">
-              FH
+              J
             </div>
             <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-indigo-400">
-              FreshHire
+              Jobify
             </span>
           </div>
 
@@ -521,18 +509,7 @@ export default function HomePage() {
           {/* Right Action Icons */}
           <div className="flex items-center gap-2 sm:gap-3">
             
-            {/* Theme Toggle Button */}
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-teal-500"
-              aria-label={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            >
-              {darkMode ? (
-                <Sun className="h-[1.2rem] w-[1.2rem] transition-all rotate-0 scale-100" />
-              ) : (
-                <Moon className="h-[1.2rem] w-[1.2rem] transition-all rotate-0 scale-100" />
-              )}
-            </button>
+
 
             {/* Notifications Button */}
             <div className="relative">
@@ -591,7 +568,7 @@ export default function HomePage() {
                 <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-slate-100 bg-white py-2 shadow-xl dark:border-slate-800 dark:bg-slate-900 z-50 animate-in fade-in-50 slide-in-from-top-2 duration-200">
                   <div className="border-b border-slate-100 px-4 py-2 dark:border-slate-800 text-xs">
                     <p className="font-semibold text-slate-800 dark:text-slate-200">{candidateName}</p>
-                    <p className="text-slate-400 truncate">{candidateName.toLowerCase().replace(/\s+/g, '.')}@freshhire.dev</p>
+                    <p className="text-slate-400 truncate">{candidateName.toLowerCase().replace(/\s+/g, '.')}@jobify.dev</p>
                   </div>
                   <a href="#profile" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
                     <User className="h-4 w-4" /> Profile
@@ -651,7 +628,7 @@ export default function HomePage() {
             <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] sm:leading-[1.05]">
               Find your next role with{' '}
               <span className="bg-gradient-to-r from-teal-500 to-indigo-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-indigo-400">
-                FreshHire
+                Jobify
               </span>.
             </h1>
 
@@ -1475,23 +1452,23 @@ export default function HomePage() {
             <div className="space-y-4 text-left">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-600 text-white font-bold text-md shadow-xs">
-                  FH
+                  J
                 </div>
                 <span className="text-lg font-bold bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-transparent dark:from-teal-400 dark:to-indigo-400">
-                  FreshHire
+                  Jobify
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
                 Empowering the next generation of software developers, designers, and analyst professionals to launch their tech careers.
               </p>
               <p className="text-xs text-slate-400">
-                © 2026 FreshHire Inc. All rights reserved.
+                © 2026 Jobify Inc. All rights reserved.
               </p>
             </div>
 
             {/* Column 2: About columns */}
             <div className="text-left space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">About FreshHire</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">About Jobify</h4>
               <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
                 <li><a href="#about" className="hover:text-teal-600 dark:hover:text-teal-400">Who We Are</a></li>
                 <li><a href="#careers" className="hover:text-teal-600 dark:hover:text-teal-400">Careers</a></li>

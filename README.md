@@ -1,24 +1,21 @@
-# FreshHire - AI-Powered Job Matching Platform for Freshers
+# Jobify - AI-Powered Job Matching Platform for Freshers
 
-**FreshHire** is a modern, high-fidelity web application built for entry-level developers and early career professionals. It simplifies the job hunting process by utilizing AI-powered matching percentages, direct resume comparisons, and productivity-boosting AI tools like job summarization, cover letter drafting, and interview question generators.
+**Jobify** is a modern, high-fidelity web application built for entry-level developers and early career professionals. It simplifies the job hunting process by utilizing AI-powered matching percentages, direct resume comparisons, and productivity-boosting AI tools like job summarization, cover letter drafting, and interview question generators.
 
 ---
 
 ## 📸 Preview Screenshots of Homepage
 
-FreshHire features a sleek, premium, fully responsive interface that supports both Light and Dark themes.
+Jobify features a sleek, premium, fully responsive interface that runs strictly in Light Mode.
 
-### Light Mode
-![FreshHire Homepage Light Mode](public/screenshots/light_mode.png)
-
-### Dark Mode
-![FreshHire Homepage Dark Mode](public/screenshots/dark_mode.png)
+### Homepage Preview
+![Jobify Homepage Preview](public/screenshots/light_mode.png)
 
 ---
 
 ## 🏗️ System Architecture & Data Workflows
 
-FreshHire operates as a modern client-side Single Page Application (SPA). All state transformations, calculations, and AI responses are handled within the client context and persisted via browser storage.
+Jobify operates as a modern client-side Single Page Application (SPA). All state transformations, calculations, and AI responses are handled within the client context and persisted via browser storage.
 
 ### Data Workflows Diagram
 
@@ -44,7 +41,7 @@ graph TD
 1. **AI Match Engine**: Each job contains a baseline AI Match rating based on candidate preferences. When a candidate uploads their resume, the frontend triggers a score adjustment calculator (`useMemo`), matching tags like "React", "TypeScript", or "AI" with resume profiles to dynamically bump compatibility rates up to 99%.
 2. **AI Job Summarizer & Red Flag Detector**: Reads the pasted job description details locally and instantly separates them into key skills, estimated market salary rates, list of duties, and a crucial "Red Flag" analyzer (which alerts developers to warnings like high pressure, legacy migration projects, or unrealistic expectations).
 3. **AI Cover Letter & Interview Prep Generator**: Merges the current active profile data (name, title, location) with the specific selected job details to write custom-fit cover letters and curate mock technical interviews containing role-relevant questions.
-4. **Local Storage Synchronization**: Toggles dark mode, saves active job bookmarks, holds custom profile details (e.g., name, current location, target title), and preserves preferences (email alerts, recruiter messages, weekly updates) directly inside browser LocalStorage.
+4. **Local Storage Synchronization**: Saves active job bookmarks, holds custom profile details (e.g., name, current location, target title), and preserves preferences (email alerts, recruiter messages, weekly updates) directly inside browser LocalStorage.
 
 ---
 
@@ -57,7 +54,7 @@ graph TD
 - **📝 Local AI Job Summarizer**: Extracts essential skills and highlights potential "Red Flags" in job descriptions.
 - **✉️ Cover Letter & Interview Q&A Generator**: Drafts complete cover letters and generates customized preparation questions with copy-to-clipboard functionality.
 - **👤 Profile & Settings Panel**: Edit candidate details and customize alert preferences with automatic LocalStorage persistence.
-- **🌓 Adaptive Dark/Light Mode**: Seamless dark and light themes that respect system-level preferences and save theme selections.
+- **☀️ Premium Light Theme**: Vibrant and clean light theme optimized for readability and aesthetics.
 
 ---
 
@@ -75,9 +72,9 @@ graph TD
 ## 📁 Folder Structure
 
 ```
-FreshHire/
+Jobify/
 ├── public/                 # Static assets served directly
-│   ├── screenshots/        # Home page preview screenshots (light_mode.png, dark_mode.png)
+│   ├── screenshots/        # Home page preview screenshots (light_mode.png)
 │   ├── favicon.svg         # Browser tab favicon
 │   └── icons.svg           # Project SVG icon assets
 ├── src/                    # Main application code
@@ -110,7 +107,7 @@ Ensure you have the following software installed on your machine:
 
 ## 🔑 Environment Variables
 
-Currently, FreshHire runs entirely on local simulation and **does not require any external backend keys or environment variables** to run. All AI workflows are simulated client-side. 
+Currently, Jobify runs entirely on local simulation and **does not require any external backend keys or environment variables** to run. All AI workflows are simulated client-side. 
 
 For future integrations with real AI APIs (like Gemini or OpenAI), you would define the variables in a `.env` file at the root of the project:
 
@@ -128,8 +125,8 @@ Follow these instructions to run the project on your local machine:
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/bollepallideviharshini/FreshHire.git
-   cd FreshHire
+   git clone https://github.com/bollepallideviharshini/Jobify.git
+   cd Jobify
    ```
 
 2. **Install Project Dependencies**
@@ -160,7 +157,7 @@ Follow these instructions to run the project on your local machine:
 
 ### 🔗 Live Demo
 The application is live and accessible at:
-👉 **[fresh-hire-steel.vercel.app](https://fresh-hire-steel.vercel.app/)**
+👉 **[jobify-steel.vercel.app](https://jobify-steel.vercel.app/)**
 
 ### Building for Production
 To generate a production-ready static bundle of the project, run:
@@ -170,7 +167,7 @@ npm run build
 This outputs compiled static assets inside a `dist/` directory.
 
 ### Hosting Suggestions
-Because FreshHire builds into static HTML/JS/CSS assets, it can be hosted for free on:
+Because Jobify builds into static HTML/JS/CSS assets, it can be hosted for free on:
 - [Vercel](https://vercel.com/) (Recommended)
 - [Netlify](https://www.netlify.com/)
 - [GitHub Pages](https://pages.github.com/)
@@ -179,7 +176,7 @@ Because FreshHire builds into static HTML/JS/CSS assets, it can be hosted for fr
 
 ## 🔁 CI/CD Pipeline
 
-FreshHire is configured with a fully automated Continuous Integration and Continuous Deployment (CI/CD) workflow:
+Jobify is configured with a fully automated Continuous Integration and Continuous Deployment (CI/CD) workflow:
 
 - **Continuous Integration (GitHub Actions)**: We utilize GitHub Actions for linting, type-checking, and build validation. Every push or pull request to the `main` branch triggers the [CI Build Workflow](.github/workflows/ci.yml) on an Ubuntu runner, ensuring that any compilation errors or broken code fail the build immediately.
 - **Continuous Deployment (Vercel)**: The GitHub repository is connected to Vercel, which monitors successful updates on the `main` branch and automatically triggers a new deployment to the live environment.
@@ -188,7 +185,7 @@ FreshHire is configured with a fully automated Continuous Integration and Contin
 
 ## 🤖 AI-Assisted Development
 
-FreshHire was developed with assistance from AI tools, including Antigravity, Claude, Perplexity and ChatGPT, for UI design, documentation, and CI workflow generation. All generated code was reviewed, customized, tested, and integrated manually before deployment.
+Jobify was developed with assistance from AI tools, including Antigravity, Claude, Perplexity and ChatGPT, for UI design, documentation, and CI workflow generation. All generated code was reviewed, customized, tested, and integrated manually before deployment.
 
 ---
 

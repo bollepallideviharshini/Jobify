@@ -1,8 +1,8 @@
-# FreshHire - Feature Documentation
+# Jobify - Feature Documentation
 
 ## Overview
 
-FreshHire is an AI-powered job board designed for students, fresh graduates, and early-career professionals. This document explains every feature available in the application, its purpose, user flow, and implementation details.
+Jobify is an AI-powered job board designed for students, fresh graduates, and early-career professionals. This document explains every feature available in the application, its purpose, user flow, and implementation details.
 
 ---
 
@@ -20,11 +20,11 @@ The Home page provides users with a quick overview of available jobs, featured c
 - **Featured Companies**: Cards showing active hiring organizations.
 - **Quick Stats Card**: Displays live bookmark counts, pending applications, and scheduled interview counts.
 - **AI Highlights**: Matching alerts and evaluation cards.
-- **Responsive Navigation**: Sticky navbar with light/dark theme toggles, notification dropdowns, and a mobile drawer.
+- **Responsive Navigation**: Sticky navbar, notification dropdowns, and a mobile drawer (runs in Light Mode only).
 
 ## User Flow
 
-1. User opens FreshHire.
+1. User opens Jobify.
 2. Views statistics, recommendations, and recent job reviews.
 3. Searches for jobs and applies quick filters.
 4. Clicks a job card or selects cards for comparison.
@@ -204,19 +204,18 @@ Displays:
 
 ---
 
-# 14. Dark Mode
+# 14. Light Mode Only
 
 Supports:
 
-- **Light Theme**: Bright interfaces.
-- **Dark Theme**: Indigo and slate dark interface.
-- **Theme Persistence**: Synced with root HTML class and stored in LocalStorage.
+- **Light Theme**: Vibrant and clean light theme optimized for readability and aesthetics.
+- **Theme Persistence**: Synced with root HTML class to enforce a consistent light mode.
 
 ---
 
 # 15. Responsive Design
 
-FreshHire is optimized for:
+Jobify is optimized for:
 
 - **Desktop & Laptop**: Dual-column details and sidebar grids.
 - **Tablet**: Collapsed layouts.
@@ -231,14 +230,14 @@ The application follows accessibility best practices including:
 - **Semantic HTML**: Navigation landmarks, header, and main divisions.
 - **Keyboard-friendly Navigation**: Highlight outlines on interactive controls.
 - **Accessible Color Contrast**: Compliant text contrast ratios.
-- **ARIA Labels**: Labels on theme toggle and notifications controls.
+- **ARIA Labels**: Labels on notifications controls.
 
 ---
 
 # 17. Deployment
 
 - **GitHub Repository**: Pushed and version-controlled.
-- **Vercel Deployment**: Live application at `fresh-hire-steel.vercel.app`.
+- **Vercel Deployment**: Live application at `jobify-steel.vercel.app`.
 - **GitHub Actions CI Pipeline**: Automated build validation workflow.
 
 ---
