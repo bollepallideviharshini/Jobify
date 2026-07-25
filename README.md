@@ -157,7 +157,7 @@ Follow these instructions to run the project on your local machine:
 
 ### 🔗 Live Demo
 The application is live and accessible at:
-👉 **[jobify-steel.vercel.app](https://jobify-steel.vercel.app/)**
+👉 **[jobify-eight-xi.vercel.app]((https://jobify-eight-xi.vercel.app/))**
 
 ### Building for Production
 To generate a production-ready static bundle of the project, run:
